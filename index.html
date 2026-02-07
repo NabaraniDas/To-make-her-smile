@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Just a small page</title>
+
+<style>
+  body {
+    margin: 0;
+    background: linear-gradient(135deg, #fff3f7, #ffffff);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .card {
+    width: 95%;
+    max-width: 520px;
+    background: white;
+    border-radius: 30px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    text-align: center;
+    animation: appear 1s ease;
+  }
+
+  @keyframes appear {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  h1 {
+    font-size: 26px;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #444;
+  }
+
+  .note {
+    font-size: 13px;
+    color: #777;
+    margin-top: 6px;
+  }
+
+  .buttons {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    position: relative;
+  }
+
+  button {
+    border: none;
+    border-radius: 18px;
+    padding: 14px;
+    font-size: 14px;
+    cursor: pointer;
+    background: #ffe6ef;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.14);
+  }
+
+  .dodge {
+    position: relative;
+  }
+
+  .wide {
+    grid-column: span 2;
+    background: #f7f7f7;
+  }
+
+  .message {
+    margin-top: 26px;
+    padding: 22px;
+    background: #fafafa;
+    border-radius: 22px;
+    font-size: 14px;
+    min-height: 100px;
+    animation: fade 0.4s ease;
+  }
+
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .hidden {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    background: #fff7fb;
+    border-radius: 22px;
+    animation: fade 0.5s ease;
+  }
+
+  .forgive-buttons {
+    margin-top: 16px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  /* YES button upgrade */
+  .yes-btn {
+    background: linear-gradient(135deg, #ffd1e8, #ffe9f3);
+    font-weight: 600;
+    animation: pulse 1.6s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+
+  /* NO button upgrade */
+  .no-btn {
+    background: #ffd6e6;
+    position: relative;
+    font-size: 13px;
+  }
+
+  .footer {
+    margin-top: 18px;
+    font-size: 12px;
+    color: #888;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>This page is trying its best</h1>
+
+  <p>
+    It doesn’t know how to impress.<br>
+    It only knows how to care — quietly,<br>
+    and maybe be a little annoying.
+  </p>
+
+  <div class="note">
+    Tap things. Some will behave. Some won’t.
+  </div>
+
+  <div class="buttons">
+    <button onclick="show(1)">🌱 Something gentle</button>
+    <button class="dodge" onmouseover="dodge(this)">😼 Nope</button>
+    <button onclick="show(2)">🧸 Soft honesty</button>
+    <button onclick="show(3)">💭 A quiet feeling</button>
+    <button onclick="show(4)">🌤️ Why you matter</button>
+    <button onclick="show(5)">😄 Tiny smile test</button>
+    <button class="wide" onclick="unlockFinal()">🔓 Keep going</button>
+  </div>
+
+  <div class="message" id="msg">
+    This space is patient.
+  </div>
+
+  <div class="hidden" id="final">
+    <p>
+      You reached the end… so here’s the honest part.
+    </p>
+    <p>
+      The quiet these past days did affect me —<br>
+      not in a heavy way, just in a<br>
+      “something warm was missing” way.
+    </p>
+    <p>
+      You matter to me more than I usually show.<br>
+      Your presence has a calm that I genuinely value.
+    </p>
+
+    <p style="margin-top:14px;">
+      So… small question, asked very softly:
+    </p>
+
+    <p><strong>Am I forgiven, ma’am?</strong></p>
+
+    <div class="forgive-buttons">
+      <!-- YES button upgraded -->
+      <button class="yes-btn" onclick="yes()">Yes 🥹💗</button>
+
+      <!-- NO button upgraded -->
+      <button class="no-btn" onmouseover="playfulNo(this)">No 😌</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    This page expects nothing.
+  </div>
+</div>
+
+<script>
+let count = 0;
+
+function show(n) {
+  count++;
+  const m = document.getElementById("msg");
+
+  const texts = {
+    1: "Something gentle 🌱<br>You deserve days that feel light and kind.",
+    2: "Soft honesty 🧸<br>I care deeply, and I’m learning to express it more gently.",
+    3: "A quiet feeling 💭<br>Sometimes yes it’s okay to miss someone without blaming them.",
+    4: "Why you matter 🌤️<br>Your presence brings ease — and that’s rare.",
+    5: "Tiny smile test 😄<br>If this page annoyed you even 2%, it’s winning."
+  };
+
+  m.innerHTML = texts[n] || "Still here.";
+}
+
+function dodge(btn) {
+  const x = Math.random() * 90 - 45;
+  const y = Math.random() * 60 - 30;
+  btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+/* EXTRA playful NO button */
+function playfulNo(btn) {
+  const texts = [
+    "No 😌",
+    "Hehe nope 🙈",
+    "Try again 😏",
+    "Almost clicked 😼",
+    "Not so fast 🤭"
+  ];
+  btn.textContent = texts[Math.floor(Math.random() * texts.length)];
+  dodge(btn);
+}
+
+function unlockFinal() {
+  document.getElementById("final").style.display = "block";
+}
+
+/* Warm, happy YES button */
+function yes() {
+  alert("That made me genuinely smile 🌸\nThank you for being here.\nYou mean more than you know 💗");
+}
+</script>
+
+</body>
+</html>
